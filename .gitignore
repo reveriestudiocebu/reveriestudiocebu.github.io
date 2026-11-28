@@ -1,0 +1,4 @@
+# Original phone photos (HEIC and camera JPGs) stay local; the site uses the web-sized copies in img/
+img/IMG_*
+*.HEIC
+*.heic
