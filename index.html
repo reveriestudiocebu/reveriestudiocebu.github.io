@@ -293,6 +293,17 @@ dialog.lb img{width:100%;max-height:82vh;object-fit:contain;border-radius:16px;v
 .am-h{font:600 20px var(--disp);margin:48px 0 0}
 @media(max-width:860px){.loc{grid-template-columns:minmax(0,1fr)}.radar .pl{font-size:13px;padding:6px 10px}}
 
+/* ambient sound toggle */
+.snd{position:fixed;right:16px;bottom:16px;z-index:85;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 18px 0 14px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 86%,transparent);backdrop-filter:blur(14px);color:var(--ink);font:600 14px "Inter Tight",sans-serif;cursor:pointer;box-shadow:0 16px 36px -18px rgba(36,25,15,.45);opacity:0;transform:translateY(12px);transition:opacity .6s,transform .6s var(--out),background .3s}
+.loaded .snd{opacity:1;transform:none;transition-delay:1.2s,1.2s,0s}
+.snd:hover{background:var(--card)}
+.snd .eq{display:flex;align-items:flex-end;gap:3px;height:16px}
+.snd .eq i{width:3px;height:4px;border-radius:2px;background:var(--oak2);transition:height .4s}
+.snd[aria-pressed=true] .eq i{animation:eq 1.1s ease-in-out infinite}
+.snd[aria-pressed=true] .eq i:nth-child(2){animation-delay:-.35s}.snd[aria-pressed=true] .eq i:nth-child(3){animation-delay:-.7s}.snd[aria-pressed=true] .eq i:nth-child(4){animation-delay:-.15s}
+@keyframes eq{0%,100%{height:4px}50%{height:16px}}
+@media(max-width:600px){.snd{width:48px;padding:0;justify-content:center}.snd-t{display:none}}
+
 /* contact */
 .ct{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:36px}
 .ct-card{display:grid;gap:8px;align-content:start;padding:clamp(22px,3vw,32px);border-radius:24px;background:var(--card);border:1px solid var(--line)}
@@ -303,6 +314,7 @@ dialog.lb img{width:100%;max-height:82vh;object-fit:contain;border-radius:16px;v
 .ct-act{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .foot-c{display:flex;gap:6px 20px;flex-wrap:wrap}
 .foot-c a{text-decoration:none}
+.foot-music{font-size:13px;opacity:.8}
 
 /* socials */
 .soc{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
@@ -334,6 +346,7 @@ dialog.lb img{width:100%;max-height:82vh;object-fit:contain;border-radius:16px;v
 <body>
 <div class="loader" aria-hidden="true"><div class="sl"></div><div class="ld"><img class="ld-logo" src="img/logo.jpg" alt=""><div class="num" id="num">0</div></div></div>
 <div class="progress" id="prog"></div>
+<button class="snd" id="snd" type="button" aria-pressed="false" aria-label="Play ambient music"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="snd-t" id="sndT">Sound off</span></button>
 <div class="cursor" id="cur"><span id="curTxt">View</span></div>
 
 <header class="nav" id="nav">
@@ -512,6 +525,7 @@ dialog.lb img{width:100%;max-height:82vh;object-fit:contain;border-radius:16px;v
   <div class="foot-top"><img class="foot-logo" src="img/logo.jpg" alt="Rêverie Studio logo" loading="lazy" width="200" height="200">
   <div class="big"><a href="#book" id="footCta">Stay with us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg></a></div></div>
   <div class="foot-row"><span class="foot-c"><a id="ftEmail" href="#"></a><a id="ftPhone" href="#"></a><span id="ftSoc" class="foot-c"></span></span></div>
+  <div class="foot-row" style="border-top:0;padding-top:0"><span class="foot-music">Music: “Chill Lofi” by ZephiraMusic, via <a href="https://pixabay.com/music/" target="_blank" rel="noopener">Pixabay</a></span></div>
   <div class="foot-row" style="border-top:0;padding-top:0"><span>© <span id="yr"></span> <span data-cfg="name"></span></span><span data-cfg="city"></span><a id="airLink" href="#">View on Airbnb</a></div>
  </div>
 </footer>
@@ -729,6 +743,55 @@ $('#bookForm').addEventListener('submit',e=>{
  const u=new URL(CONFIG.airbnbUrl);u.searchParams.set('check_in',ci.value);u.searchParams.set('check_out',co.value);u.searchParams.set('adults',$('#gs').value);
  const a=document.createElement('a');a.href=u.toString();a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
 });
+
+/* background music: "Chill Lofi" by ZephiraMusic (Pixabay). Loads only when the visitor taps the sound button. */
+const Amb=(()=>{
+ const SRC='audio/chill-lofi.mp3',VOL=.55,XF=2.6; // crossfade seconds between loops
+ let ctx,master,buf,loadP=null,on=false,nextAt=0,timer=0,stopT=0,el=null;
+ const fade=(to,sec)=>{const t=ctx.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(to,t+sec)};
+ const load=()=>loadP||(loadP=fetch(SRC).then(r=>{if(!r.ok)throw new Error('load');return r.arrayBuffer()})
+   .then(a=>new Promise((res,rej)=>ctx.decodeAudioData(a,res,rej))).then(b=>{buf=b}));
+ const playAt=(t,first)=>{ // one pass of the track; each pass fades out over XF while the next fades in
+  const s=ctx.createBufferSource(),g=ctx.createGain(),d=buf.duration;s.buffer=buf;
+  g.gain.setValueAtTime(first?1:0,t);if(!first)g.gain.linearRampToValueAtTime(1,t+1.2);
+  g.gain.setValueAtTime(1,t+d-XF);g.gain.linearRampToValueAtTime(0,t+d);
+  s.connect(g);g.connect(master);s.start(t);s.stop(t+d+.05);nextAt=t+d-XF;
+ };
+ const tick=()=>{if(buf&&ctx.currentTime>nextAt-4)playAt(nextAt,false)};
+ const fallback=async()=>{ // e.g. page opened straight from disk, where fetch is blocked
+  if(!el){el=new Audio(SRC);el.loop=true;el.volume=VOL}
+  await el.play();
+ };
+ const start=async()=>{
+  if(el)return fallback();
+  if(!ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return fallback();
+   ctx=new AC();try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+   master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination)}
+  clearTimeout(stopT);await ctx.resume();
+  if(!buf){try{await load()}catch(e){loadP=null;ctx=null;return fallback()}
+  }
+  if(!on)return;
+  if(!nextAt)playAt(ctx.currentTime+.05,true);
+  clearInterval(timer);timer=setInterval(tick,500);
+  fade(VOL,2.5);
+ };
+ const stop=(sec=1.2)=>{
+  if(el){el.pause();return}
+  if(!ctx)return;fade(0,sec);clearInterval(timer);clearTimeout(stopT);stopT=setTimeout(()=>{ctx.suspend()},sec*1000+150);
+ };
+ return{
+  get on(){return on},
+  get loaded(){return !!buf||!!el},
+  async toggle(){on=!on;if(on)await start();else stop();return on},
+  pauseForHidden(){if(on)stop(.4)},resumeVisible(){if(on)start()}
+ };
+})();
+{
+ const btn=$('#snd'),lbl=$('#sndT');
+ const sync=v=>{btn.setAttribute('aria-pressed',String(v));btn.setAttribute('aria-label',v?'Pause ambient music':'Play ambient music');lbl.textContent=v?'Sound on':'Sound off'};
+ btn.addEventListener('click',async()=>{if(!Amb.on&&!Amb.loaded)lbl.textContent='Loading…';try{sync(await Amb.toggle())}catch(e){sync(false);lbl.textContent='No audio'}});
+ document.addEventListener('visibilitychange',()=>{document.hidden?Amb.pauseForHidden():Amb.resumeVisible()});
+}
 
 /* reveals */
 const rvObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvObs.unobserve(e.target)}}),{threshold:.15});
