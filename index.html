@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rêverie Studio · IT Park Cebu</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta name="description" content="Rêverie Studio — a new, dreamy studio Airbnb at Avida Riala IT Park Tower 5, Cebu City. Wi-Fi up to 300 Mbps, Netflix-ready, equipped kitchen, pool and lounge.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -48,16 +50,19 @@ body::after{content:"";position:fixed;inset:0;background-size:160px 160px;pointe
 .loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;pointer-events:none}
 .loader .sl{position:absolute;inset:0;display:flex}
 .loader .sl i{flex:1;background:var(--deep);transform-origin:50% 0;transition:transform 1s var(--ease)}
-.loader .num{position:relative;font:700 clamp(64px,14vw,180px)/1 var(--disp);color:var(--gold);transition:opacity .4s,transform .8s var(--ease)}
+.loader .ld{position:relative;display:grid;justify-items:center;gap:18px;transition:opacity .45s,transform .8s var(--ease)}
+.ld-logo{width:clamp(170px,40vw,240px);aspect-ratio:1;border-radius:28px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);animation:ldin 1s var(--out) both}
+@keyframes ldin{from{opacity:0;transform:scale(.92) translateY(12px)}}
+.loader .num{font:700 15px/1 "Inter Tight",sans-serif;letter-spacing:.08em;color:var(--gold);font-variant-numeric:tabular-nums}
 .loaded .loader .sl i{transform:scaleY(0)}
-.loaded .loader .num{opacity:0;transform:translateY(-40px)}
+.loaded .loader .ld{opacity:0;transform:translateY(-30px) scale(.96)}
 
 /* nav */
 .nav{position:fixed;inset:0 0 auto;z-index:80;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(4vw,16px);transition:background .4s,backdrop-filter .4s,transform .5s var(--out)}
 .nav.solid{background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid var(--line)}
 .nav.hide{transform:translateY(-100%)}
 .brand{font:700 19px var(--disp);text-decoration:none;display:flex;gap:10px;align-items:center}
-.brand svg{width:26px;height:26px}
+.brand img{width:36px;height:36px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1.5px var(--oak)}
 .links{display:flex;gap:28px;font-size:15px}
 .links a{text-decoration:none;position:relative;padding:10px 0}
 .links a::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s var(--out)}
@@ -166,7 +171,7 @@ body::after{content:"";position:fixed;inset:0;background-size:160px 160px;pointe
  .st-bars i.on b{animation:fill var(--dur,6s) linear forwards}
  .stories.paused .st-bars i.on b,.stories.paused .st-slide.on img{animation-play-state:paused}
  .st-head{position:absolute;z-index:4;top:26px;left:14px;right:14px;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.4)}
- .st-head svg{width:30px;height:30px;flex:none;border-radius:50%;box-shadow:0 0 0 2px var(--gold)}
+ .st-head>img{width:32px;height:32px;flex:none;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--gold)}
  .st-head small{font-weight:500;opacity:.8}
  .st-head .st-p{margin-left:auto;width:36px;height:36px;border-radius:50%;border:0;background:rgba(0,0,0,.3);color:#fff;display:grid;place-items:center;cursor:pointer;pointer-events:auto}
  .st-tap{position:absolute;z-index:3;top:0;bottom:0;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -250,7 +255,9 @@ dialog.lb img{width:100%;max-height:82vh;object-fit:contain;border-radius:16px;v
 
 /* footer */
 .foot{background:var(--footbg);color:var(--footink);padding:clamp(64px,9vw,130px) max(5vw,16px) 28px;position:relative;overflow:hidden}
-.foot .big{font:700 clamp(52px,12vw,190px)/.88 var(--disp);letter-spacing:-.025em;margin-bottom:40px;color:var(--footbig)}
+.foot-top{display:flex;flex-direction:column;gap:clamp(28px,4vw,40px);align-items:flex-start;margin-bottom:40px}
+.foot-logo{width:clamp(150px,18vw,210px);border-radius:24px;box-shadow:0 30px 60px -30px rgba(27,18,10,.55)}
+.foot .big{font:700 clamp(52px,12vw,190px)/.88 var(--disp);letter-spacing:-.025em;margin:0;color:var(--footbig)}
 .foot .big a{text-decoration:none;display:inline-flex;align-items:center;gap:.15em}
 .foot .big svg{width:.6em;height:.6em;transition:transform .6s var(--out)}
 .foot .big a:hover svg{transform:rotate(45deg)}
@@ -273,8 +280,8 @@ dialog.lb img{width:100%;max-height:82vh;object-fit:contain;border-radius:16px;v
 .radar .sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,color-mix(in srgb,var(--oak) 35%,transparent),transparent 25%);animation:spin 6s linear infinite;mask:radial-gradient(circle,transparent 0 12%,#000 12.5%)}
 @keyframes spin{to{transform:rotate(1turn)}}
 .radar .pin{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:6px;text-align:center;z-index:2}
-.radar .pin span{width:54px;height:54px;border-radius:50%;background:var(--green);display:grid;place-items:center;box-shadow:0 0 0 10px color-mix(in srgb,var(--oak) 25%,transparent)}
-.radar .pin svg{width:26px;height:26px;color:var(--gold)}
+.radar .pin span{width:64px;height:64px;border-radius:50%;background:var(--green);display:grid;place-items:center;box-shadow:0 0 0 10px color-mix(in srgb,var(--oak) 25%,transparent)}
+.radar .pin span{overflow:hidden}.radar .pin img{width:100%;height:100%;object-fit:cover}
 .radar .pin b{font:600 15px var(--disp);white-space:nowrap}
 .radar .pl{position:absolute;z-index:2;padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:600;white-space:nowrap;box-shadow:0 10px 30px -14px rgba(21,40,29,.4);animation:bob 4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-6px)}}
@@ -297,6 +304,17 @@ dialog.lb img{width:100%;max-height:82vh;object-fit:contain;border-radius:16px;v
 .foot-c{display:flex;gap:6px 20px;flex-wrap:wrap}
 .foot-c a{text-decoration:none}
 
+/* socials */
+.soc{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.soc a{display:flex;align-items:center;gap:14px;min-height:64px;padding:12px 20px 12px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);text-decoration:none;transition:border-color .3s,transform .5s var(--out)}
+.soc a:hover{border-color:var(--oak);transform:translateY(-3px)}
+.soc .si{width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;flex:none}
+.soc .si svg{width:20px;height:20px}
+.soc b{display:block;font-weight:600}
+.soc small{display:block;color:var(--mute);font-size:13px}
+.soc .ar{width:18px;height:18px;margin-left:6px;color:var(--oak2)}
+@media(max-width:600px){.soc a{width:100%}}
+
 /* phone tweaks */
 @media(max-width:860px){html,body{overflow-x:hidden;max-width:100%}}
 @media(max-width:600px){
@@ -314,12 +332,12 @@ dialog.lb img{width:100%;max-height:82vh;object-fit:contain;border-radius:16px;v
 </style>
 </head>
 <body>
-<div class="loader" aria-hidden="true"><div class="sl"></div><div class="num" id="num">0</div></div>
+<div class="loader" aria-hidden="true"><div class="sl"></div><div class="ld"><img class="ld-logo" src="img/logo.jpg" alt=""><div class="num" id="num">0</div></div></div>
 <div class="progress" id="prog"></div>
 <div class="cursor" id="cur"><span id="curTxt">View</span></div>
 
 <header class="nav" id="nav">
- <a class="brand" href="#top" aria-label="Home"><svg viewBox="0 0 26 26" fill="none" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="12" fill="#24190f"/><path d="M13 19c0-5 1-8 6-11-5 0-7 3-6 11zM13 19c0-4-1-6-5-8 4 0 5 2 5 8z" fill="#d29a62"/></svg><span data-cfg="name">Rêverie Studio</span></a>
+ <a class="brand" href="#top" aria-label="Home"><img src="img/logo-mark.jpg" alt="" width="36" height="36"><span data-cfg="name">Rêverie Studio</span></a>
  <nav class="links" id="links" aria-label="Main">
   <a href="#tour">The space</a><a href="#moods">Day &amp; night</a><a href="#gallery">Gallery</a><a href="#amenities">Amenities</a><a href="#location">Location</a><a href="#book">Book</a><a href="#contact">Contact</a>
  </nav>
@@ -431,7 +449,7 @@ dialog.lb img{width:100%;max-height:82vh;object-fit:contain;border-radius:16px;v
   <div class="radar rv" aria-hidden="true">
    <div class="ring" style="--i:12%"></div><div class="ring" style="--i:26%"></div><div class="ring" style="--i:0%"></div>
    <div class="sweep-clip"><div class="sweep"></div></div>
-   <div class="pin"><span><svg viewBox="0 0 26 26" fill="none"><path d="M13 19c0-5 1-8 6-11-5 0-7 3-6 11zM13 19c0-4-1-6-5-8 4 0 5 2 5 8z" fill="currentColor"/></svg></span><b>Rêverie Studio</b></div>
+   <div class="pin"><span><img src="img/logo-mark.jpg" alt=""></span><b>Rêverie Studio</b></div>
    <span class="pl" style="left:8%;top:22%">Offices</span>
    <span class="pl" style="right:6%;top:30%;animation-delay:-1s">Cafés</span>
    <span class="pl" style="left:12%;bottom:20%;animation-delay:-2s">Restaurants</span>
@@ -481,6 +499,9 @@ dialog.lb img{width:100%;max-height:82vh;object-fit:contain;border-radius:16px;v
     <div class="ct-act"><a class="btn mag" id="ctPhoneBtn" href="#"><span>Call us</span></a><button class="btn ghost" type="button" data-copy="phone"><span>Copy</span></button></div>
    </div>
   </div>
+  <h3 class="am-h">Follow us</h3>
+  <p class="lede" style="margin-top:8px">See new photos, updates and open dates first.</p>
+  <div class="soc" id="soc"></div>
  </div>
 </section>
 </main>
@@ -488,8 +509,9 @@ dialog.lb img{width:100%;max-height:82vh;object-fit:contain;border-radius:16px;v
 <footer class="foot">
  <div class="stripes" aria-hidden="true"></div>
  <div class="wrap" style="position:relative">
-  <div class="big"><a href="#book" id="footCta">Stay with us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg></a></div>
-  <div class="foot-row"><span class="foot-c"><a id="ftEmail" href="#"></a><a id="ftPhone" href="#"></a></span></div>
+  <div class="foot-top"><img class="foot-logo" src="img/logo.jpg" alt="Rêverie Studio logo" loading="lazy" width="200" height="200">
+  <div class="big"><a href="#book" id="footCta">Stay with us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg></a></div></div>
+  <div class="foot-row"><span class="foot-c"><a id="ftEmail" href="#"></a><a id="ftPhone" href="#"></a><span id="ftSoc" class="foot-c"></span></span></div>
   <div class="foot-row" style="border-top:0;padding-top:0"><span>© <span id="yr"></span> <span data-cfg="name"></span></span><span data-cfg="city"></span><a id="airLink" href="#">View on Airbnb</a></div>
  </div>
 </footer>
@@ -505,7 +527,11 @@ const CONFIG={
  checkIn:"3:00 PM", checkOut:"11:00 AM",
  airbnbUrl:"https://www.airbnb.com/rooms/1818761805358977084",
  email:"infoatreveriestudio@gmail.com",
- phone:"09760756540"
+ phone:"09760756540",
+ socials:[
+  {name:"Instagram",label:"@reverie_avida_riala",url:"https://www.instagram.com/reverie_avida_riala"},
+  {name:"Facebook",label:"Rêverie Studio on Facebook",url:"https://www.facebook.com/profile.php?id=61596510121523"}
+ ]
 };
 /* ====================================================== */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -519,6 +545,10 @@ $('#airLink').href=CONFIG.airbnbUrl;
 const telIntl='+63'+CONFIG.phone.replace(/\D/g,'').replace(/^0/,'');
 const phoneTxt=CONFIG.phone.replace(/^(\d{4})(\d{3})(\d{4})$/,'$1 $2 $3');
 [['#ctEmail','#ctEmailBtn','#ftEmail','mailto:'+CONFIG.email,CONFIG.email],['#ctPhone','#ctPhoneBtn','#ftPhone','tel:'+telIntl,phoneTxt]].forEach(([a,b,c,href,txt])=>{[a,b,c].forEach(q=>{$(q).href=href});$(a).textContent=txt;$(c).textContent=txt});
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const socIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg>';
+$('#soc').innerHTML=CONFIG.socials.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener"><span class="si">${socIcon}</span><span><b>${esc(x.name)}</b><small>${esc(x.label)}</small></span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>`).join('');
+$('#ftSoc').innerHTML=CONFIG.socials.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`).join('');
 $$('[data-copy]').forEach(btn=>btn.addEventListener('click',async()=>{const v=btn.dataset.copy==='email'?CONFIG.email:CONFIG.phone;const lbl=btn.querySelector('span');try{await navigator.clipboard.writeText(v);lbl.textContent='Copied'}catch(e){lbl.textContent='Copy failed'}setTimeout(()=>{lbl.textContent='Copy'},1800)}));
 
 /* slats */
@@ -575,7 +605,7 @@ const pinImgs=$$('.story-pin img'),tag=$('#storyTag');
 /* stories (phones) */
 {
  const st=$('#stories'),DUR=6000,N=steps.length;let cur=0,playing=false,visible=false,holdT=0,held=false;
- const logo='<svg viewBox="0 0 26 26" fill="none" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="12" fill="#24190f"/><path d="M13 19c0-5 1-8 6-11-5 0-7 3-6 11zM13 19c0-4-1-6-5-8 4 0 5 2 5 8z" fill="#d29a62"/></svg>';
+ const logo='<img src="img/logo-mark.jpg" alt="">';
  st.style.setProperty('--dur',DUR+'ms');
  st.innerHTML=`<div class="st-bars">${steps.map(()=>'<i><b></b></i>').join('')}</div>
  <div class="st-head">${logo}<span>${CONFIG.name} <small id="stTag"></small></span><button class="st-p" id="stP" aria-label="Pause"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="3" y="2" width="3" height="10" rx="1"/><rect x="8" y="2" width="3" height="10" rx="1"/></svg></button></div>
