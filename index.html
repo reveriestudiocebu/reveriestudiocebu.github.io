@@ -64,7 +64,7 @@ body::after{content:"";position:fixed;inset:0;background-size:160px 160px;pointe
 .brand{font:700 19px var(--disp);text-decoration:none;display:flex;gap:10px;align-items:center}
 .brand img{width:36px;height:36px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1.5px var(--oak)}
 .links{display:flex;gap:28px;font-size:15px}
-.links a{text-decoration:none;position:relative;padding:10px 0}
+.links a{text-decoration:none;position:relative;padding:10px 0;white-space:nowrap}
 .links a::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s var(--out)}
 .links a:hover::after{transform:scaleX(1);transform-origin:left}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font:600 15px "Inter Tight",sans-serif;text-decoration:none;cursor:pointer;position:relative;overflow:hidden;transition:transform .3s var(--out)}
@@ -73,7 +73,7 @@ body::after{content:"";position:fixed;inset:0;background-size:160px 160px;pointe
 .btn>*{position:relative}
 .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
 .menu-btn{display:none;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-@media(max-width:860px){.links{display:none}.menu-btn{display:grid;place-items:center}.nav .btn{display:none}
+@media(max-width:1100px){.links{display:none}.menu-btn{display:grid;place-items:center}.nav .btn{display:none}
  .links.open{display:flex;position:fixed;inset:72px 12px auto;flex-direction:column;gap:0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px 20px;font-size:20px}}
 
 /* hero */
@@ -253,6 +253,21 @@ dialog.lb img{width:100%;max-height:82vh;object-fit:contain;border-radius:16px;v
 .rules div span:last-child{font-weight:600;white-space:nowrap}
 @media(max-width:860px){.book{grid-template-columns:minmax(0,1fr)}}
 
+/* house rules */
+.hr-band{background:var(--deep);color:#f2e9dd;border-radius:clamp(0px,3vw,36px);margin:0 max(2vw,8px)}
+.hr-band .kick{color:var(--gold)}
+.hr-band .lede{color:#c9bba9}
+.hr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,28px);margin-top:clamp(32px,4vw,48px)}
+.hr-card{background:var(--deep2);border:1px solid var(--deep3);border-radius:24px;padding:clamp(22px,3vw,36px)}
+.hr-card h3{display:flex;align-items:center;gap:12px;color:#fff}
+.hr-card h3 svg{width:28px;height:28px;flex:none;color:var(--gold)}
+.hr-list{list-style:none;margin:22px 0 0;padding:0;counter-reset:hr}
+.hr-list li{counter-increment:hr;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:baseline;padding:13px 0;border-top:1px solid var(--deep3);font-size:16px;line-height:1.5;color:#e9dfd2}
+.hr-list li::before{content:counter(hr,decimal-leading-zero);font:700 13px var(--disp);color:var(--gold);letter-spacing:.02em}
+.hr-close{margin:clamp(32px,4vw,48px) auto 0;text-align:center;max-width:30ch;color:var(--gold)}
+@media(max-width:860px){.hr-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hr-card{border-radius:18px;padding:20px 18px}.hr-list li{font-size:15px;padding:11px 0;grid-template-columns:28px minmax(0,1fr)}.hr-close{font-size:28px}}
+
 /* footer */
 .foot{background:var(--footbg);color:var(--footink);padding:clamp(64px,9vw,130px) max(5vw,16px) 28px;position:relative;overflow:hidden}
 .foot-top{display:flex;flex-direction:column;gap:clamp(28px,4vw,40px);align-items:flex-start;margin-bottom:40px}
@@ -353,7 +368,7 @@ dialog.lb img{width:100%;max-height:82vh;object-fit:contain;border-radius:16px;v
 <header class="nav" id="nav">
  <a class="brand" href="#top" aria-label="Home"><img src="img/logo-mark.jpg" alt="" width="36" height="36"><span data-cfg="name">Rêverie Studio</span></a>
  <nav class="links" id="links" aria-label="Main">
-  <a href="#tour">The space</a><a href="#moods">Day &amp; night</a><a href="#gallery">Gallery</a><a href="#amenities">Amenities</a><a href="#location">Location</a><a href="#book">Book</a><a href="#contact">Contact</a>
+  <a href="#tour">The space</a><a href="#moods">Day &amp; night</a><a href="#gallery">Gallery</a><a href="#amenities">Amenities</a><a href="#location">Location</a><a href="#rules-house">House rules</a><a href="#book">Book</a><a href="#contact">Contact</a>
  </nav>
  <a class="btn mag" href="#book"><span>Check dates</span></a>
  <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="links"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h14M3 13h14"/></svg></button>
@@ -469,6 +484,46 @@ dialog.lb img{width:100%;max-height:82vh;object-fit:contain;border-radius:16px;v
    <span class="pl" style="left:12%;bottom:20%;animation-delay:-2s">Restaurants</span>
    <span class="pl" style="right:10%;bottom:14%;animation-delay:-3s">Lifestyle spots</span>
   </div>
+ </div>
+</section>
+
+<section class="band hr-band" id="rules-house">
+ <div class="wrap">
+  <div class="rv">
+   <div class="kick">House rules</div>
+   <h2>A few gentle rules for a dreamy stay.</h2>
+  </div>
+  <div class="hr-grid">
+   <div class="hr-card rv">
+    <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/></svg>During the stay</h3>
+    <ol class="hr-list">
+    <li>No wild house parties please.</li>
+    <li>No smoking inside the unit or in common areas.</li>
+    <li>Only registered/booked guests are allowed.</li>
+    <li>Apologies, cute fur babies &amp; pets are off-limits.</li>
+    <li>Please keep the noise down low.</li>
+    <li>No shoes inside the unit.</li>
+    <li>Please submit a separate booking for commercial photography.</li>
+    <li>Throw the trash in the designated spot/trash bin.</li>
+    <li>Help us save energy, turn off the A/C when going out.</li>
+    <li>Close all doors and windows when going out.</li>
+    <li>Don't forget to shut off the faucets before taking off.</li>
+    </ol>
+   </div>
+   <div class="hr-card rv">
+    <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4M12 15v2"/></svg>Before check-out</h3>
+    <ol class="hr-list">
+    <li>Wash used dishes please.</li>
+    <li>Empty out the fridge/microwave of perishables.</li>
+    <li>Turn off the A/C, lights and TV.</li>
+    <li>Hang wet towels on the hanging rack in the bathroom.</li>
+    <li>Drop garbage at the garbage room.</li>
+    <li>Make sure the door is completely locked when leaving the unit.</li>
+    <li>Kindly notify us when already checked out.</li>
+    </ol>
+   </div>
+  </div>
+  <p class="script hr-close rv">Kindly treat this cozy place with the same love and care as your own home.</p>
  </div>
 </section>
 
