@@ -2,3 +2,8 @@
 img/IMG_*
 *.HEIC
 *.heic
+
+# Original phone videos are over GitHub's 100 MB limit; only the edited copies are on YouTube
+videos/
+*.MOV
+*.mov
